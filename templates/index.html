@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Invernadero 3D WebSocket</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div id="panel">
+    <h2>Invernadero inteligente</h2>
+
+    <div class="status-row">
+      <span>Servidor:</span>
+      <strong id="serverStatus">Conectando...</strong>
+    </div>
+
+    <div class="status-row">
+      <span>ESP32:</span>
+      <strong id="esp32Status">Desconectado</strong>
+    </div>
+
+    <hr />
+
+    <h3>DHT11</h3>
+    <p>Norte: <span id="temp1">--</span> °C / <span id="hum1">--</span> %</p>
+    <p>Sur: <span id="temp2">--</span> °C / <span id="hum2">--</span> %</p>
+    <p>Exterior: <span id="temp3">--</span> °C / <span id="hum3">--</span> %</p>
+
+    <h3>Humedad de suelo</h3>
+    <p>Suelo 1: <span id="soil1">--</span></p>
+    <p>Suelo 2: <span id="soil2">--</span></p>
+    <p>Suelo 3: <span id="soil3">--</span></p>
+
+    <h3>Gas</h3>
+    <p>MQ-5: <span id="mq5">--</span></p>
+
+    <h3>Ventanas</h3>
+    <p>Modo: <span id="modoVentanas">--</span></p>
+    <p>Estado: <span id="estadoVentanas">--</span></p>
+
+    <button onclick="abrirVentanas()">Abrir ventanas</button>
+    <button onclick="cerrarVentanas()">Cerrar ventanas</button>
+
+    <p class="updated">Última actualización: <span id="updatedAt">--</span></p>
+  </div>
+
+  <canvas id="canvas3d"></canvas>
+
+  <script type="module" src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
